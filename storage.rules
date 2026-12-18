@@ -1,0 +1,62 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    // Study notes stored under /notes/{classLevel}/{subject}/{fileName}
+    match /notes/{classLevel}/{subject}/{fileName} {
+      allow read: if request.auth != null
+        && firestore.exists(/databases/ai-studio-233bb94f-69a8-45ac-ab85-3cb6c1e9a5b8/documents/users/$(request.auth.uid))
+        && (
+          firestore.get(/databases/ai-studio-233bb94f-69a8-45ac-ab85-3cb6c1e9a5b8/documents/users/$(request.auth.uid)).data.role == 'admin'
+          || (
+            firestore.get(/databases/ai-studio-233bb94f-69a8-45ac-ab85-3cb6c1e9a5b8/documents/users/$(request.auth.uid)).data.role == 'teacher'
+            && firestore.get(/databases/ai-studio-233bb94f-69a8-45ac-ab85-3cb6c1e9a5b8/documents/users/$(request.auth.uid)).data.blocked == false
+            && classLevel in firestore.get(/databases/ai-studio-233bb94f-69a8-45ac-ab85-3cb6c1e9a5b8/documents/users/$(request.auth.uid)).data.assignedClasses
+            && subject in firestore.get(/databases/ai-studio-233bb94f-69a8-45ac-ab85-3cb6c1e9a5b8/documents/users/$(request.auth.uid)).data.assignedSubjects
+          )
+          || (
+            firestore.get(/databases/ai-studio-233bb94f-69a8-45ac-ab85-3cb6c1e9a5b8/documents/users/$(request.auth.uid)).data.role == 'student'
+            && firestore.get(/databases/ai-studio-233bb94f-69a8-45ac-ab85-3cb6c1e9a5b8/documents/users/$(request.auth.uid)).data.blocked == false
+            && firestore.get(/databases/ai-studio-233bb94f-69a8-45ac-ab85-3cb6c1e9a5b8/documents/users/$(request.auth.uid)).data.studentClass == classLevel
+          )
+        );
+
+      allow write: if request.auth != null
+        && request.resource.size < 15 * 1024 * 1024
+        && (request.resource.contentType.matches('application/pdf') || request.resource.contentType.matches('image/.*'))
+        && firestore.exists(/databases/ai-studio-233bb94f-69a8-45ac-ab85-3cb6c1e9a5b8/documents/users/$(request.auth.uid))
+        && (
+          firestore.get(/databases/ai-studio-233bb94f-69a8-45ac-ab85-3cb6c1e9a5b8/documents/users/$(request.auth.uid)).data.role == 'admin'
+          || (
+            firestore.get(/databases/ai-studio-233bb94f-69a8-45ac-ab85-3cb6c1e9a5b8/documents/users/$(request.auth.uid)).data.role == 'teacher'
+            && firestore.get(/databases/ai-studio-233bb94f-69a8-45ac-ab85-3cb6c1e9a5b8/documents/users/$(request.auth.uid)).data.blocked == false
+            && classLevel in firestore.get(/databases/ai-studio-233bb94f-69a8-45ac-ab85-3cb6c1e9a5b8/documents/users/$(request.auth.uid)).data.assignedClasses
+            && subject in firestore.get(/databases/ai-studio-233bb94f-69a8-45ac-ab85-3cb6c1e9a5b8/documents/users/$(request.auth.uid)).data.assignedSubjects
+          )
+        );
+    }
+
+    // Topper celebration photos uploaded by Admin
+    match /toppers/{fileName} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*')
+        && firestore.exists(/databases/ai-studio-233bb94f-69a8-45ac-ab85-3cb6c1e9a5b8/documents/users/$(request.auth.uid))
+        && firestore.get(/databases/ai-studio-233bb94f-69a8-45ac-ab85-3cb6c1e9a5b8/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Teacher showcase photos uploaded by Admin
+    match /teachers/{fileName} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*')
+        && firestore.exists(/databases/ai-studio-233bb94f-69a8-45ac-ab85-3cb6c1e9a5b8/documents/users/$(request.auth.uid))
+        && firestore.get(/databases/ai-studio-233bb94f-69a8-45ac-ab85-3cb6c1e9a5b8/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+  }
+}

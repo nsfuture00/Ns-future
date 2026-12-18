@@ -1,0 +1,8 @@
+{
+  "name": "NS Future Pillar",
+  "description": "Online coaching institute for Class 6 to 10 with role-based Admin Console, Teacher Dashboard, and Student Portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

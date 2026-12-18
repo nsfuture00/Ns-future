@@ -1,0 +1,434 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Role-based account metadata mapped to Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["admin", "teacher", "student"] },
+        "loginId": { "type": "string", "maxLength": 80 },
+        "email": { "type": "string", "maxLength": 160 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "blocked": { "type": "boolean" },
+        "mustChangePassword": { "type": "boolean" },
+        "assignedClasses": { "type": "array" },
+        "assignedBatches": { "type": "array" },
+        "assignedSubjects": { "type": "array" },
+        "studentClass": { "type": "string", "maxLength": 10 },
+        "batch": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "loginId", "email", "name", "blocked", "mustChangePassword", "createdAt", "updatedAt"]
+    },
+    "StudentRoster": {
+      "title": "StudentRoster",
+      "description": "Student academic directory record without parent PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 3, "maxLength": 30, "pattern": "^[a-zA-Z0-9_\\-]{3,30}$" },
+        "rollNumber": { "type": "number" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "classLevel": { "type": "string", "enum": ["6", "7", "8", "9", "10"] },
+        "batch": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "blocked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "studentId", "rollNumber", "name", "classLevel", "batch", "blocked", "createdAt", "updatedAt"]
+    },
+    "StudentPrivateContact": {
+      "title": "StudentPrivateContact",
+      "description": "Isolated PII sub-document for student parent contact details.",
+      "type": "object",
+      "properties": {
+        "parentName": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["parentName", "phone", "email", "updatedAt"]
+    },
+    "TeacherProfile": {
+      "title": "TeacherProfile",
+      "description": "Teacher account profile with assigned classes, subjects, and batches.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherId": { "type": "string", "minLength": 3, "maxLength": 30, "pattern": "^[a-zA-Z0-9_\\-]{3,30}$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "assignedSubjects": { "type": "array" },
+        "assignedClasses": { "type": "array" },
+        "assignedBatches": { "type": "array" },
+        "phone": { "type": "string", "maxLength": 20 },
+        "blocked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "teacherId", "name", "subject", "assignedSubjects", "assignedClasses", "assignedBatches", "blocked", "createdAt", "updatedAt"]
+    },
+    "ClassCounter": {
+      "title": "ClassCounter",
+      "description": "Monotonic non-reusable roll number counter per class or role.",
+      "type": "object",
+      "properties": {
+        "lastRoll": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lastRoll", "updatedAt"]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Uploaded PDF, image, or link study material scoped to class, batch, and subject.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "classLevel": { "type": "string", "enum": ["6", "7", "8", "9", "10"] },
+        "batch": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "date": { "type": "string", "maxLength": 20 },
+        "fileUrl": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "fileType": { "type": "string", "enum": ["pdf", "image", "link"] },
+        "storagePath": { "type": "string", "maxLength": 300 },
+        "description": { "type": "string", "maxLength": 500 },
+        "uploadedByUid": { "type": "string", "maxLength": 128 },
+        "uploadedByName": { "type": "string", "maxLength": 100 },
+        "uploadedByRole": { "type": "string", "enum": ["admin", "teacher"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "classLevel", "batch", "subject", "date", "fileUrl", "fileName", "fileType", "uploadedByUid", "uploadedByName", "uploadedByRole", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Per-student daily attendance record scoped by batch and student UID.",
+      "type": "object",
+      "properties": {
+        "studentDocId": { "type": "string", "maxLength": 60 },
+        "studentUid": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 100 },
+        "classLevel": { "type": "string", "enum": ["6", "7", "8", "9", "10"] },
+        "batch": { "type": "string", "maxLength": 100 },
+        "date": { "type": "string", "maxLength": 20 },
+        "status": { "type": "string", "enum": ["present", "absent"] },
+        "markedByUid": { "type": "string", "maxLength": 128 },
+        "markedByName": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentDocId", "studentUid", "studentName", "classLevel", "batch", "date", "status", "markedByUid", "markedByName", "createdAt", "updatedAt"]
+    },
+    "OnlineClassLink": {
+      "title": "OnlineClassLink",
+      "description": "Scheduled online class meeting link per batch.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "classLevel": { "type": "string", "enum": ["6", "7", "8", "9", "10"] },
+        "batch": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "platform": { "type": "string", "enum": ["Zoom", "Google Meet", "YouTube Live"] },
+        "meetingUrl": { "type": "string", "minLength": 8, "maxLength": 500 },
+        "scheduleDate": { "type": "string", "maxLength": 20 },
+        "scheduleTime": { "type": "string", "maxLength": 60 },
+        "postedByUid": { "type": "string", "maxLength": 128 },
+        "postedByName": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "classLevel", "batch", "subject", "platform", "meetingUrl", "scheduleDate", "scheduleTime", "postedByUid", "postedByName", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Notice posted to all students, a specific class, or a specific batch.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "targetClass": { "type": "string", "enum": ["ALL", "6", "7", "8", "9", "10"] },
+        "targetBatch": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "priority": { "type": "string", "enum": ["normal", "important"] },
+        "postedByUid": { "type": "string", "maxLength": 128 },
+        "postedByName": { "type": "string", "maxLength": 100 },
+        "postedByRole": { "type": "string", "enum": ["admin", "teacher"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "targetClass", "targetBatch", "priority", "postedByUid", "postedByName", "postedByRole", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable activity audit trail of teacher and admin actions.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorName": { "type": "string", "maxLength": 100 },
+        "actorRole": { "type": "string", "enum": ["admin", "teacher"] },
+        "action": { "type": "string", "maxLength": 60 },
+        "targetSummary": { "type": "string", "maxLength": 240 },
+        "classLevel": { "type": "string", "maxLength": 20 },
+        "batch": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorName", "actorRole", "action", "targetSummary", "createdAt"]
+    },
+    "DemoRequest": {
+      "title": "DemoRequest",
+      "description": "Public free demo class booking request submitted by parents or students.",
+      "type": "object",
+      "properties": {
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "parentName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 20 },
+        "classLevel": { "type": "string", "enum": ["6", "7", "8", "9", "10"] },
+        "preferredBatch": { "type": "string", "maxLength": 100 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["new", "contacted", "enrolled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentName", "parentName", "phone", "classLevel", "city", "status", "createdAt"]
+    },
+    "OnlineTest": {
+      "title": "OnlineTest",
+      "description": "MCQ online test created by Admin or Teacher for a class and batch.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "classLevel": { "type": "string", "enum": ["6", "7", "8", "9", "10"] },
+        "batch": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "durationMinutes": { "type": "number" },
+        "totalMarks": { "type": "number" },
+        "scheduledDate": { "type": "string", "maxLength": 20 },
+        "isActive": { "type": "boolean" },
+        "questions": { "type": "array" },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 100 },
+        "createdByRole": { "type": "string", "enum": ["admin", "teacher"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "classLevel", "batch", "subject", "durationMinutes", "totalMarks", "scheduledDate", "isActive", "questions", "createdByUid", "createdByName", "createdByRole", "createdAt", "updatedAt"]
+    },
+    "TestSubmission": {
+      "title": "TestSubmission",
+      "description": "Immutable student submission and auto-graded score for an online test.",
+      "type": "object",
+      "properties": {
+        "testId": { "type": "string", "maxLength": 128 },
+        "testTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "classLevel": { "type": "string", "enum": ["6", "7", "8", "9", "10"] },
+        "batch": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "studentUid": { "type": "string", "maxLength": 128 },
+        "studentDocId": { "type": "string", "maxLength": 40 },
+        "studentName": { "type": "string", "maxLength": 100 },
+        "answers": { "type": "array" },
+        "score": { "type": "number" },
+        "totalMarks": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["testId", "testTitle", "classLevel", "batch", "subject", "studentUid", "studentDocId", "studentName", "answers", "score", "totalMarks", "correctCount", "totalQuestions", "submittedAt"]
+    },
+    "DppItem": {
+      "title": "DppItem",
+      "description": "Daily Practice Problem (DPP) sheet with optional inline questions or attachment link.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "classLevel": { "type": "string", "enum": ["6", "7", "8", "9", "10"] },
+        "batch": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "date": { "type": "string", "maxLength": 20 },
+        "questionCount": { "type": "number" },
+        "instructions": { "type": "string", "maxLength": 1000 },
+        "attachmentUrl": { "type": "string", "maxLength": 1000 },
+        "practiceQuestions": { "type": "string", "maxLength": 4000 },
+        "postedByUid": { "type": "string", "maxLength": 128 },
+        "postedByName": { "type": "string", "maxLength": 100 },
+        "postedByRole": { "type": "string", "enum": ["admin", "teacher"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "classLevel", "batch", "subject", "date", "questionCount", "postedByUid", "postedByName", "postedByRole", "createdAt", "updatedAt"]
+    },
+    "DoubtQuestion": {
+      "title": "DoubtQuestion",
+      "description": "Student question/problem solving request answered by Teachers or Admin.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "questionText": { "type": "string", "minLength": 1, "maxLength": 2500 },
+        "classLevel": { "type": "string", "enum": ["6", "7", "8", "9", "10"] },
+        "batch": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "studentUid": { "type": "string", "maxLength": 128 },
+        "studentDocId": { "type": "string", "maxLength": 40 },
+        "studentName": { "type": "string", "maxLength": 100 },
+        "attachmentUrl": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["open", "solved"] },
+        "solutionText": { "type": "string", "maxLength": 4000 },
+        "solvedByUid": { "type": "string", "maxLength": 128 },
+        "solvedByName": { "type": "string", "maxLength": 100 },
+        "solvedByRole": { "type": "string", "enum": ["admin", "teacher"] },
+        "solvedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "questionText", "classLevel", "batch", "subject", "studentUid", "studentDocId", "studentName", "status", "createdAt", "updatedAt"]
+    },
+    "TopperCelebration": {
+      "title": "TopperCelebration",
+      "description": "Publicly displayed topper celebration photo card managed by Admin.",
+      "type": "object",
+      "properties": {
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "classLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "achievement": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "caption": { "type": "string", "maxLength": 300 },
+        "photoUrl": { "type": "string", "minLength": 8, "maxLength": 1000 },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentName", "classLabel", "achievement", "photoUrl", "createdAt", "updatedAt"]
+    },
+    "TeacherShowcase": {
+      "title": "TeacherShowcase",
+      "description": "Publicly visible class-scoped teacher profile card with photo, education qualification, and working experience.",
+      "type": "object",
+      "properties": {
+        "teacherName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "qualification": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "experienceYears": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "assignedClasses": { "type": "array" },
+        "bio": { "type": "string", "maxLength": 300 },
+        "photoUrl": { "type": "string", "minLength": 8, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherName", "subject", "qualification", "experienceYears", "assignedClasses", "photoUrl", "createdAt", "updatedAt"]
+    },
+    "CourseBatchItem": {
+      "title": "CourseBatchItem",
+      "description": "Institute coaching batch with allotted monthly and annual pricing, schedule, subjects, and visibility.",
+      "type": "object",
+      "properties": {
+        "classLevel": { "type": "string", "enum": ["6", "7", "8", "9", "10"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subtitle": { "type": "string", "maxLength": 160 },
+        "subjects": { "type": "array" },
+        "timing": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "mode": { "type": "string", "enum": ["Live Online", "Live Online + Doubt Lab"] },
+        "monthlyFee": { "type": "number" },
+        "annualFee": { "type": "number" },
+        "highlight": { "type": "string", "maxLength": 60 },
+        "isActive": { "type": "boolean" },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classLevel", "title", "subtitle", "subjects", "timing", "mode", "monthlyFee", "annualFee", "isActive", "createdByUid", "createdByName", "createdAt", "updatedAt"]
+    },
+    "SiteHeroSettings": {
+      "title": "SiteHeroSettings",
+      "description": "Public homepage hero banner photo, caption, and label managed by Admin.",
+      "type": "object",
+      "properties": {
+        "photoUrl": { "type": "string", "minLength": 8, "maxLength": 1000 },
+        "caption": { "type": "string", "maxLength": 120 },
+        "badgeText": { "type": "string", "maxLength": 40 },
+        "updatedByUid": { "type": "string", "maxLength": 128 },
+        "updatedByName": { "type": "string", "maxLength": 100 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["photoUrl", "caption", "badgeText", "updatedByUid", "updatedByName", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User role and access mapping indexed by Firebase Auth UID."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/StudentRoster" },
+      "description": "Student roster directory visible to Admin, assigned Teachers, and owner Student."
+    },
+    "/students/{studentId}/private/contact": {
+      "schema": { "$ref": "#/entities/StudentPrivateContact" },
+      "description": "Protected student/parent PII sub-document strictly for Admin and owner Student."
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/TeacherProfile" },
+      "description": "Teacher roster and assigned classes/subjects/batches."
+    },
+    "/counters/{counterId}": {
+      "schema": { "$ref": "#/entities/ClassCounter" },
+      "description": "Non-reusable roll-number counters for each class and teacher sequence."
+    },
+    "/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Study notes and materials scoped by class, batch, and subject."
+    },
+    "/attendance/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily attendance records per student."
+    },
+    "/classLinks/{linkId}": {
+      "schema": { "$ref": "#/entities/OnlineClassLink" },
+      "description": "Live online class links and schedules per batch."
+    },
+    "/announcements/{noticeId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Announcements targeted to all students, a class, or a batch."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Audit log tracking teacher and admin uploads, attendance, links, and notices."
+    },
+    "/demoRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/DemoRequest" },
+      "description": "Public free demo class inquiries managed by Admin."
+    },
+    "/onlineTests/{testId}": {
+      "schema": { "$ref": "#/entities/OnlineTest" },
+      "description": "MCQ online tests created by Admin and Teachers."
+    },
+    "/testSubmissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/TestSubmission" },
+      "description": "Student MCQ test attempts and auto-graded results."
+    },
+    "/dppItems/{dppId}": {
+      "schema": { "$ref": "#/entities/DppItem" },
+      "description": "Daily Practice Problem (DPP) sheets and practice questions."
+    },
+    "/doubts/{doubtId}": {
+      "schema": { "$ref": "#/entities/DoubtQuestion" },
+      "description": "Student question/problem solving doubts answered by Teachers and Admin."
+    },
+    "/topperCelebrations/{topperId}": {
+      "schema": { "$ref": "#/entities/TopperCelebration" },
+      "description": "Topper celebration photo cards displayed on the public website."
+    },
+    "/teacherShowcase/{profileId}": {
+      "schema": { "$ref": "#/entities/TeacherShowcase" },
+      "description": "Teacher photo, qualification, and experience cards displayed to students by class."
+    },
+    "/batches/{batchId}": {
+      "schema": { "$ref": "#/entities/CourseBatchItem" },
+      "description": "Admin-managed coaching batches and allotted monthly/annual pricing."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteHeroSettings" },
+      "description": "Admin-managed website hero banner photo and caption."
+    }
+  }
+}
