@@ -7,17 +7,21 @@ import type { BatchMode, ClassLevel, ManagedBatch } from '../types/portal';
  * ============================================================================
  */
 export const INSTITUTE_CONFIG = {
-  name: 'NS Future Pillar',
+  name: 'Future Classes',
   tagline: 'Strong Foundation for a Bright Future',
   adminEmail: 'sandeepofficialvlog01@gmail.com',
-  phone: '+91 98765 43210',
-  phoneHref: 'tel:+919876543210',
-  whatsappNumber: '919876543210', // Country code + number without '+'
-  supportEmail: 'admissions@nsfuturepillar.app',
-  address: 'Academic Hub, Sector 14, Dwarka, New Delhi – 110078 (100% Live Online Classes)',
+  phone: '+91 74886 08024',
+  phoneHref: 'tel:+917488608024',
+  secondaryPhone: '+91 72960 00928',
+  secondaryPhoneHref: 'tel:+917296000928',
+  whatsappNumber: '917488608024', // Country code + number without '+'
+  whatsappChannelUrl: 'https://whatsapp.com/channel/0029Vb9RBfF8aKvCebsxoj1w',
+  supportEmail: 'admissions@futureclasses.in',
+  address: 'Bazaar Samiti, Takiya, Sasaram – 821115',
   mapEmbedUrl:
-    'https://www.google.com/maps?q=Sector+14+Dwarka+New+Delhi&output=embed',
+    'https://www.google.com/maps?q=Bazaar+Samiti+Takiya+Sasaram+821115&output=embed',
   heroImage: '/src/assets/images/hero_online_coaching_1796977943401.jpg',
+  logoUrl: '/assets/aistudio/IMG-20261216-WA0003_eb033d2b.jpg',
 };
 
 export const CLASS_LEVELS: ClassLevel[] = ['6', '7', '8', '9', '10'];
@@ -467,7 +471,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     role: 'Mother of Aarohi Verma (Class 10)',
     city: 'Lucknow',
     quote:
-      'Before joining NS Future Pillar, Aarohi hesitated to ask questions in big tuition halls. Here, teachers called on her by name in every live class and reviewed every Sunday test paper with us.',
+      'Before joining Future Classes, Aarohi hesitated to ask questions in big tuition halls. Here, teachers called on her by name in every live class and reviewed every Sunday test paper with us.',
     outcome: 'Scored 98.8% in Class 10 Boards with 100 in Science',
   },
   {
@@ -543,12 +547,12 @@ export const TEST_SERIES_PREVIEW = [
 
 export const FAQS_LIST = [
   {
-    q: 'Are all classes at NS Future Pillar live and interactive?',
-    a: 'Yes. All Class 6 to 10 batches are conducted 100% live online in small cohorts, allowing students to unmute, ask doubts in real time, and solve problems together with faculty.',
+    q: 'Are all classes at Future Classes live and interactive?',
+    a: 'Yes. All Class 6 to 10 batches are conducted live in small cohorts, allowing students to ask doubts in real time and solve problems together with faculty.',
   },
   {
     q: 'How do students and parents access notes, live class links, and attendance?',
-    a: 'Once enrolled, the Admin creates a unique Student ID (such as NSFP-10-025) and temporary password. Students log into the Student Portal to view today’s class link, download class-specific PDFs, and track their attendance calendar.',
+    a: 'Once enrolled at Future Classes, the Admin creates a unique Student ID and temporary password. Students log into the Student Portal to view today’s class link, download class-specific PDFs, and track their attendance calendar.',
   },
   {
     q: 'Can students join mid-session or miss a class due to school exams?',

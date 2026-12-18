@@ -41,9 +41,11 @@ export const PortalShell: React.FC<PortalShellProps> = ({
             to="/"
             className="inline-flex items-center gap-2.5 whitespace-nowrap"
           >
-            <span className="w-7 h-7 rounded-md bg-[#F59E0B] text-[#0D1B2A] font-display text-xs font-extrabold flex items-center justify-center tracking-tight">
-              NS
-            </span>
+            <img
+              src={INSTITUTE_CONFIG.logoUrl}
+              alt={`${INSTITUTE_CONFIG.name} logo`}
+              className="w-9 h-9 rounded-full object-cover border border-white/20 bg-white shrink-0"
+            />
             <span className="font-display text-base font-extrabold tracking-tight text-white">
               {INSTITUTE_CONFIG.name}
             </span>
@@ -110,9 +112,11 @@ export const PortalShell: React.FC<PortalShellProps> = ({
           <aside className="relative w-72 max-w-[85vw] bg-[#0D1B2A] text-white h-full flex flex-col z-10 border-r border-[#1E293B]">
             <div className="h-16 px-5 flex items-center justify-between border-b border-white/10">
               <div className="inline-flex items-center gap-2.5">
-                <span className="w-7 h-7 rounded-md bg-[#F59E0B] text-[#0D1B2A] font-display text-xs font-extrabold flex items-center justify-center">
-                  NS
-                </span>
+                <img
+                  src={INSTITUTE_CONFIG.logoUrl}
+                  alt={`${INSTITUTE_CONFIG.name} logo`}
+                  className="w-9 h-9 rounded-full object-cover border border-white/20 bg-white shrink-0"
+                />
                 <span className="font-display font-extrabold text-white">
                   {INSTITUTE_CONFIG.name}
                 </span>

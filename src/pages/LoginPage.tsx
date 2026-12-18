@@ -89,7 +89,7 @@ export const LoginPage: React.FC = () => {
   };
 
   const resetWhatsappUrl = `https://wa.me/${INSTITUTE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-    `Hello Admin, I need a password reset for my NS Future Pillar portal ID (${loginId || 'NSFP-...'}).`
+    `Hello Admin, I need a password reset for my Future Classes portal ID (${loginId || 'NSFP-...'}).`
   )}`;
 
   const displayError = localError || authError;
@@ -101,9 +101,11 @@ export const LoginPage: React.FC = () => {
           to="/"
           className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0"
         >
-          <span className="w-8 h-8 rounded-lg bg-[#0D1B2A] text-[#F59E0B] font-display text-xs font-extrabold flex items-center justify-center tracking-tight">
-            NS
-          </span>
+          <img
+            src={INSTITUTE_CONFIG.logoUrl}
+            alt={`${INSTITUTE_CONFIG.name} logo`}
+            className="w-10 h-10 rounded-full object-cover border border-[#E5E1D8] bg-white shrink-0"
+          />
           <span className="font-display text-lg font-extrabold tracking-tight text-[#0D1B2A]">
             {INSTITUTE_CONFIG.name}
           </span>
@@ -122,9 +124,16 @@ export const LoginPage: React.FC = () => {
           {/* Editorial Left Panel (Desktop) */}
           <div className="hidden lg:flex lg:col-span-5 hero-atelier-grid text-white p-8 flex-col justify-between">
             <div className="space-y-4">
-              <p className="text-xs font-semibold text-[#FBBF24] tracking-wide">
-                NS Future Pillar Workspace
-              </p>
+              <div className="inline-flex items-center gap-3">
+                <img
+                  src={INSTITUTE_CONFIG.logoUrl}
+                  alt={`${INSTITUTE_CONFIG.name} logo`}
+                  className="w-12 h-12 rounded-full object-cover border border-white/25 bg-white shrink-0"
+                />
+                <p className="text-xs font-semibold text-[#FBBF24] tracking-wide">
+                  Future Classes Workspace
+                </p>
+              </div>
               <h2 className="font-display text-2xl font-bold leading-snug text-balance">
                 Direct Fixed ID Sign-In for Class 6–10
               </h2>
@@ -317,11 +326,27 @@ export const LoginPage: React.FC = () => {
                     WhatsApp Admin
                   </a>
                   <a
+                    href={INSTITUTE_CONFIG.whatsappChannelUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#059669]/40 bg-white text-[#047857] font-semibold hover:bg-emerald-50"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    Support Channel
+                  </a>
+                  <a
                     href={INSTITUTE_CONFIG.phoneHref}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D8D2C5] bg-white text-[#0F172A] font-semibold hover:bg-[#FAF8F5]"
                   >
                     <Phone className="w-3.5 h-3.5" />
                     {INSTITUTE_CONFIG.phone}
+                  </a>
+                  <a
+                    href={INSTITUTE_CONFIG.secondaryPhoneHref}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D8D2C5] bg-white text-[#0F172A] font-semibold hover:bg-[#FAF8F5]"
+                  >
+                    <Phone className="w-3.5 h-3.5" />
+                    {INSTITUTE_CONFIG.secondaryPhone}
                   </a>
                 </div>
               </div>

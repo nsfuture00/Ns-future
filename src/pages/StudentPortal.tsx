@@ -598,7 +598,7 @@ export const StudentPortal: React.FC = () => {
                 Student Profile (Read-Only)
               </h2>
               <p className="text-xs text-[#64748B] mb-6">
-                Contact the NS Future Pillar Admin if any detail needs correction.
+                Contact the Future Classes Admin if any detail needs correction.
               </p>
 
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm">

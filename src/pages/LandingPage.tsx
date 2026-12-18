@@ -238,9 +238,7 @@ export const LandingPage: React.FC = () => {
     }
   };
 
-  const whatsappUrl = `https://wa.me/${INSTITUTE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-    'Hello NS Future Pillar, I would like to know about student portal access and batches for Class 6 to 10.'
-  )}`;
+  const whatsappUrl = INSTITUTE_CONFIG.whatsappChannelUrl;
 
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#0F172A]">
@@ -251,9 +249,11 @@ export const LandingPage: React.FC = () => {
             href="#top"
             className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 group"
           >
-            <span className="w-8 h-8 rounded-lg bg-[#0D1B2A] text-[#F59E0B] font-display text-xs font-extrabold flex items-center justify-center tracking-tight">
-              NS
-            </span>
+            <img
+              src={INSTITUTE_CONFIG.logoUrl}
+              alt={`${INSTITUTE_CONFIG.name} logo`}
+              className="w-10 h-10 rounded-full object-cover border border-[#E5E1D8] bg-white shrink-0"
+            />
             <span className="font-display text-lg font-extrabold tracking-tight text-[#0D1B2A]">
               {INSTITUTE_CONFIG.name}
             </span>
@@ -369,7 +369,7 @@ export const LandingPage: React.FC = () => {
                       src={heroPhotoUrl}
                       alt={
                         heroCaption ||
-                        'NS Future Pillar student solving online tests and daily practice problems'
+                        'Future Classes student solving online tests and daily practice problems'
                       }
                       referrerPolicy="no-referrer"
                       onError={() => setHeroImgFailed(true)}
@@ -784,7 +784,13 @@ export const LandingPage: React.FC = () => {
             </h2>
             <div className="flex items-start gap-2.5 text-sm text-[#475569]">
               <MapPin className="w-4 h-4 text-[#1E3A8A] shrink-0 mt-0.5" />
-              <span>{INSTITUTE_CONFIG.address}</span>
+              <span>Location: {INSTITUTE_CONFIG.address}</span>
+            </div>
+            <div className="flex items-center gap-2.5 text-sm text-[#475569]">
+              <Phone className="w-4 h-4 text-[#EA580C] shrink-0" />
+              <span className="tabular-nums">
+                {INSTITUTE_CONFIG.phone}, {INSTITUTE_CONFIG.secondaryPhone}
+              </span>
             </div>
             <div className="flex items-center gap-2.5 text-sm text-[#475569]">
               <ShieldCheck className="w-4 h-4 text-[#1E3A8A] shrink-0" />
@@ -809,10 +815,17 @@ export const LandingPage: React.FC = () => {
             </a>
             <a
               href={INSTITUTE_CONFIG.phoneHref}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#D8D2C5] bg-white text-[#0F172A] text-sm font-semibold hover:bg-[#EFECE6] transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#D8D2C5] bg-white text-[#0F172A] text-sm font-semibold hover:bg-[#EFECE6] transition-colors tabular-nums"
             >
               <Phone className="w-4 h-4" />
               {INSTITUTE_CONFIG.phone}
+            </a>
+            <a
+              href={INSTITUTE_CONFIG.secondaryPhoneHref}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#D8D2C5] bg-white text-[#0F172A] text-sm font-semibold hover:bg-[#EFECE6] transition-colors tabular-nums"
+            >
+              <Phone className="w-4 h-4" />
+              {INSTITUTE_CONFIG.secondaryPhone}
             </a>
           </div>
         </div>
@@ -846,7 +859,7 @@ export const LandingPage: React.FC = () => {
       <div className="fixed bottom-3 right-3 z-30 flex items-center gap-2">
         <a
           href={INSTITUTE_CONFIG.phoneHref}
-          aria-label="Call NS Future Pillar"
+          aria-label="Call Future Classes"
           className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0D1B2A] border border-white/15 text-white text-xs font-bold shadow-sm hover:bg-[#1E3A8A] transition-colors"
         >
           <Phone className="w-3.5 h-3.5" />
@@ -856,7 +869,7 @@ export const LandingPage: React.FC = () => {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="WhatsApp NS Future Pillar"
+          aria-label="WhatsApp Future Classes"
           className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#059669] text-white text-xs font-bold shadow-sm hover:bg-[#047857] transition-colors"
         >
           <MessageCircle className="w-3.5 h-3.5" />

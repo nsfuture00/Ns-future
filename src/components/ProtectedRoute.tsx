@@ -55,7 +55,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ allowedRoles, ch
           </div>
           <h2 className="text-xl font-bold text-slate-900 mb-2">Account Restricted</h2>
           <p className="text-sm text-slate-600 mb-6">
-            Your portal access has been paused by the NS Future Pillar Admin. Please contact support for assistance.
+            Your portal access has been paused by the Future Classes Admin. Please contact support for assistance.
           </p>
           <button
             onClick={() => void logout()}
